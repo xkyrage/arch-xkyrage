@@ -1,0 +1,47 @@
+sudo pacman -S p7zip unrar tar git neofetch htop exfat-utils fuse-exfat ntfs-3g flac jasper aria2 curl wget
+
+
+sudo pacman -S jdk-openjdk
+java --version
+lscpu
+sudo pacman -S intel-ucode
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+
+sudo pacman -S nodejs npm
+
+sudo pacman -S --needed base-devel git
+git clone https://aur.archlinux.org/yay.git
+terus makepkg -si
+yay --version
+
+sudo pacman -S flatpak
+flatpak --version
+
+sudo pacman -S vlc gimp
+
+uname -a
+sudo pacman -S linux-lts linux-lts-headers
+
+yay -Sy timeshift
+
+sudo pacman -S ufw
+sudo ufw status
+sudo systemctl status ufw
+sudo ufw list
+sudo ufw deny 22/tcp
+
+yay -S preload
+sudo systemctl enable preload && sudo systemctl start preload
+sudo systemctl status preload
+
+git clone https://github.com/AdnanHodzic/auto-cpufreq.git
+cd auto-cpufreq.git
+sudo ./auto-cpufreq-installer
+sudo auto-cpufreq --install
+sudo systemctl status auto-cpufreq
+
+git clone https://aur.archlinux.org/grimblast-git.git
+makepkg -si
+
+
+
