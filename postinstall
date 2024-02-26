@@ -55,8 +55,8 @@ cd pipewire/pipewire-pulse-conf.d
 create custom.conf 
 contents:
 context.exec = [
-  { path = "patcl" args = "load-module module-always-sink" }
-  { path = "patcl" args = "load-module module-echo-cancel" }
+  { path = "pactl" args = "load-module module-always-sink" }
+  { path = "pactl" args = "load-module module-echo-cancel" }
 
 ]
 systemctl --user restart pipewire-pulse.service
