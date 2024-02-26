@@ -43,5 +43,8 @@ sudo systemctl status auto-cpufreq
 git clone https://aur.archlinux.org/grimblast-git.git
 makepkg -si
 
+sudo pacman -S xdg-user-dirs
+xdg-user-dirs-update
+
 
 
