@@ -46,5 +46,19 @@ makepkg -si
 sudo pacman -S xdg-user-dirs
 xdg-user-dirs-update
 
+sudo pacman -S pipewire-alsa
+sudo pacman -S pipewire-pulse
+sudo pacman -S pipewire-jack
+sudo pacman -S pipewire-audio
+mkdir -p pipewire/pipewire-pulse.conf.d
+cd pipewire/pipewire-pulse-conf.d 
+create custom.conf 
+contents:
+context.exec = [
+  { path = "patcl" args = "load-module module-always-sink" }
+  { path = "patcl" args = "load-module module-echo-cancel" }
+
+]
+systemctl --user restart pipewire-pulse.service
 
 
