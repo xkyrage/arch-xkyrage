@@ -61,4 +61,7 @@ context.exec = [
 ]
 systemctl --user restart pipewire-pulse.service
 
+---gaming----
+sudo pacman -S steam
+
 
