@@ -1,0 +1,57 @@
+lsblk
+fdisk
+gdisk /dev/sda
+[command x and then command z]
+(blank out MBR? choose Y)
+
+pacman -S archlinux-keyring
+pacman -Sy archinstall
+archinstall
+
+Archinstall language English (100%)
+Mirrors
+Locales Defined
+Disk configuration Use a best-effort default partition layout
+    choose drives
+    Use btrfs
+    Use btrfs subvolumes with a default structure
+    Use btrfs compression
+Disk encryption
+Bootloader Grub
+Swap True
+Hostname archlinux
+Root Password [yourpass]
+User account 1 User(s)
+Profile Minimal
+Audio Pipewire
+Kernels linux
+Additional package Defined
+    wget curl neofetch htop
+Network configuration Use NetworkManager
+Timezone Asia/Jakarta
+Automatic time sync (NTP) True
+Optional Repositories
+
+continue
+
+don't make chroot into the newly created installation and preform post-installation configuration
+select NO
+
+shutdown now
+
+once the computter is powered off, remove the usb pendrive and turn on your machine
+and your system will boot into arch linux cli
+
+login with your username and password
+if you want to increase the console font use this command -> setfont -d
+connect to a network wether using iwctl or sudo nmcli dev wifi connect <networkname> password "<password>"
+check network and test network connectivity
+
+git clone https://github.com/prasanthrangan/hyprdots
+
+enumerate to the hyprdots/Scripts/ directory
+chmod +x ./install.sh
+./install.sh
+
+select aur helper: choose paru
+continue with installation
