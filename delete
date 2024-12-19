@@ -1,0 +1,8 @@
+removing app
+sudo pacman -R <appname>
+
+or you can delete it manualy by deleting the directories
+sudo rm -r <directory>
+
+removing app from rofi list
+open rofi launcher by pressing windows+A and then highlight the app you want to delete and press shift+del
