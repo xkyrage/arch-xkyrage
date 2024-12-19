@@ -1,0 +1,8 @@
+iwctl
+device list
+station <devicename> get-networks
+station <devicename> connect <networkname>
+input your passphrase
+exit
+
+test connection
