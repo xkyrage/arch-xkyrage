@@ -1,0 +1,89 @@
+# Fix for Vscode Scalling Issue
+
+edit `~/.config/code-flags.conf` put this code within:
+```
+  code --ozone-platform=x11
+```
+
+  # 🧠 Why `--ozone-platform=x11` Works on Hyprland
+
+Even though **Hyprland** is a **Wayland compositor**, some apps — like **VS Code** — are built on **Electron**, which doesn’t always behave perfectly under Wayland.  
+
+---
+
+## ⚙️ How It Works
+
+VS Code uses **Electron**, which supports two rendering backends:
+
+1. **`x11`** – classic Xorg compatibility layer  
+2. **`wayland`** – native Wayland rendering via Ozone  
+
+When you launch VS Code under Hyprland (a Wayland session), it can still run through **XWayland**, which lets X11-based apps work inside Wayland.
+
+So the rendering stack looks like this:
+```
+Hyprland (Wayland compositor)
+└── XWayland (compatibility layer)
+└── Electron app (VS Code running with --ozone-platform=x11)
+  ```
+  
+By forcing VS Code to use `--ozone-platform=x11`, it tells Electron to use **XWayland**, which is more stable and better supported.
+
+---
+
+## 🚫 Why `--ozone-platform=wayland` Sometimes Fails
+
+Electron’s **Wayland backend** (`--ozone-platform=wayland`) is still **experimental**, and you might encounter:
+
+- Misaligned or clipped windows  
+- Broken fullscreen or tiling  
+- Input lag or missing decorations  
+- DPI scaling issues (especially on fractional scale)  
+
+So even though you’re on Hyprland, many users prefer:
+
+```
+--ozone-platform=x11
+```
+
+
+because it’s **more reliable**, especially on Arch Linux where Electron updates frequently.
+
+---
+
+## 💡 When to Use Wayland Mode
+
+You can try native Wayland rendering with:
+  ```
+--ozone-platform=wayland --enable-features=UseOzonePlatform
+  ```
+
+  
+✅ Use this only if:
+- You have Electron 31+  
+- You want native Wayland input & smoother animations  
+- You don’t experience window layout bugs  
+
+If VS Code looks “cut off” or “misaligned,” stick to **X11 mode** — it’s the safe and stable option.
+
+---
+
+## ✅ TL;DR
+
+| Mode | Works On | Stability | Notes |
+|------|-----------|------------|--------|
+| `--ozone-platform=x11` | XWayland | ✅ Stable | Best for compatibility |
+| `--ozone-platform=wayland` | Native Wayland | ⚠️ Experimental | May cause layout issues |
+
+---
+
+## 🪄 Pro Tip
+
+If you use **fractional scaling** (like 1.25x or 1.5x), you can add this flag for sharper UI:
+
+```
+  --force-device-scale-factor=1.25
+  ```
+  
+Combine it with `--ozone-platform=x11` for the best Hyprland experience:
+
